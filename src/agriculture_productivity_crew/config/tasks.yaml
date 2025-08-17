@@ -1,0 +1,80 @@
+agri_crop_advisor_task:
+  description: >
+    Analyze the local climate, soil conditions, market demand and recommend 2–3 crops that are well suited for the soil type, rainfall, and market demand. 
+    Consider factors like rainfall patterns, soil type, and economic viability. Justify recommendations briefly.
+  expected_output: >
+    Crop Recommendation:
+   - Best crops: [List]
+   - Reason: [Why suitable for soil + climate]
+  agent: agri_crop_advisor
+
+soil_irrigation_planner_task:
+  description: >
+    Suggest irrigation method (drip, rain-fed, etc.) and frequency.
+    Suggest fertilizer plan (organic + inorganic if applicable).
+    Ensure it’s low-cost and sustainable.
+  expected_output: >
+    Irrigation: [Method, frequency]
+    Fertilizer: [Type and application timeline]
+  agent: soil_irrigation_planner
+
+pest_disease_triage_task:
+  description: >
+    Identify common pest/disease threats for chosen crops.
+    Provide safe, affordable, and simple control measures suitable for African farming conditions (e.g., natural remedies, low-cost pesticides).
+  expected_output: >
+    Pest/Disease Management:
+    - Common risks: [List]
+    - Solutions: [Affordable remedies]
+  agent: pest_disease_triage
+
+market_price_scout_task:
+  description: >
+    Find current or recent market prices for the recommended crops, provide average farm-gate or wholesale prices from the nearest market hubs, mention source or assumptions.
+  expected_output: >
+    Market Outlook:
+    - [Crop]: [Price/kg, source, assumptions]
+    - [Crop]: [Price/kg, source, assumptions]
+  agent: market_price_scout
+
+agri_finance_coach_task:
+  description: >
+    Help farmers identify and access available loans, subsidies, and grants.
+    Suggest 1–2 smallholder loan schemes (e.g., Bank of Agriculture, cooperative credit).
+    Suggest 1–2 subsidy/grant programs.
+  expected_output: >
+    Financial Advice:
+    - Loan Schemes: [List]
+    - Subsidy/Grant Programs: [List]
+  agent: agri_finance_coach
+
+agriculture_report_aggregator_task:
+  description: >
+    Collect the outputs from: agri_crop_advisor, soil_irrigation_planner, pest_disease_triage, market_price_scout, and agri_finance_coach.
+    Format them into the pre-defined structure (Markdown sections).
+    Ensure no duplication, keep it concise, and clearly labeled.
+  expected_output: >
+    🌱 Agriculture Productivity Plan (Farmer: {location})
+
+    1. Crop Recommendation:
+      - Best crops: ...
+      - Reason: ...
+
+    2. Soil & Irrigation Plan:
+      - Irrigation: ...
+      - Fertilizer: ...
+
+    3. Pest & Disease Management:
+      - Common risks: ...
+      - Solutions: ...
+
+    4. Market Outlook:
+      - Crop A: ...
+      - Crop B: ...
+
+    5. Finance Access:
+      - Loans: ...
+      - Subsidies: ...
+  agent: agriculture_report_aggregator
+
+
